@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebGPU Game of Life</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="title">
+        <div class="copy">
+          <p class="eyebrow">Conway on compute shaders</p>
+          <h1 id="title">WebGPU Game of Life</h1>
+          <p class="lede">
+            The grid evolves on the GPU. Each generation dispatches a compute
+            pass, swaps buffers, then renders the new state directly to canvas.
+          </p>
+        </div>
+
+        <aside class="panel" aria-label="Simulation controls">
+          <div class="stats">
+            <div>
+              <span id="generation">0</span>
+              <small>generation</small>
+            </div>
+            <div>
+              <span id="gridSize">128 x 128</span>
+              <small>cells</small>
+            </div>
+          </div>
+          <div class="controls">
+            <button id="play" type="button">Pause</button>
+            <button id="step" type="button">Step</button>
+            <button id="randomize" type="button">Randomize</button>
+            <button id="clear" type="button">Clear</button>
+          </div>
+          <label class="slider">
+            <span>Speed</span>
+            <input id="speed" type="range" min="20" max="240" value="70" />
+          </label>
+          <p class="hint">Drag to paint live cells. Hold Shift to erase.</p>
+        </aside>
+      </section>
+
+      <section class="stage" aria-label="Interactive WebGPU simulation">
+        <canvas id="life" width="960" height="960"></canvas>
+        <p id="status" class="status" role="status">Starting WebGPU...</p>
+      </section>
+    </main>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
